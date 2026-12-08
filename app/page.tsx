@@ -21,9 +21,9 @@ const PROJECTS = [
 ];
 
 const EXPERIENCE = [
-  { period:"Aug 2026 – Present", company:"Integrated Travel (Rail Passenger Advocacy Nonprofit)", role:"Project Manager", location:"Volunteer · Part time", courses:"", points:["Coordinate a 20-hour-per-week workstream, delivering weekly progress reports, Excel models, and a working prototype (Streamlit, FastAPI, Postgres)","Met every deadline across 9 consecutive weeks"], tools:"Excel · Streamlit · FastAPI · Postgres" },
+  { period:"Aug 2026 – Present", company:"Integrated Travel (Rail Passenger Advocacy Nonprofit)", role:"Project Manager", location:"Volunteer · Part time", courses:"", points:["Coordinate a 20-hour-per-week workstream, delivering weekly progress reports, Excel models, and a working prototype (Streamlit, FastAPI, Postgres)","Met every deadline across 9 consecutive weeks","Run weekly check-ins and written updates with the supervisor, turning feedback into the next week's tasks and priorities","Track risks, assumptions and open questions in a research log, flagging unconfirmed items early so decisions rest on sourced facts"], tools:"Excel · Streamlit · FastAPI · Postgres" },
   { period:"May 2025 – May 2026", company:"Arizona State University", role:"Graduate Teaching Assistant", location:"Tempe, AZ", courses:"IEE 530 – Enterprise Modeling · IEE 554 – Risk Management · IEE 556 – Intro to Systems Engineering · IEE 552 – Strategic Technologic Planning · IEE 477 – System Dynamics and Thinking · IEE 571 – Quality Management", points:["Supported coursework operations for 50+ undergraduate and graduate students across Systems Engineering, Enterprise Modeling, and Quality Management courses","Collaborated with faculty to standardise grading rubrics and assessment processes, maintaining academic integrity across multiple courses","Managed Canvas LMS workflows, student communications, and confidential academic records across 6+ technical courses","Strengthened stakeholder communication and workflow coordination in a fast-paced university environment"], tools:"Canvas LMS · Excel · Microsoft Office" },
-  { period:"Jan 2024 – Apr 2024", company:"Tata Power", role:"Mechanical Maintenance Trainee", location:"Chembur, Maharashtra, India", courses:"", points:["Collaborated with 3 cross-functional teams to write standardised SOPs adopted across 2 critical systems, and prepared operational KPI reports","Conducted preventive maintenance inspections across critical power plant equipment (boilers, pulverisers, burners, air heaters, economisers) at 500 MW + 250 MW units","Collaborated with maintenance teams to identify root causes of equipment failures and implement corrective actions using data-driven methods","Documented maintenance procedures, inspection reports, and operational metrics supporting continuous improvement and team training","Implemented LOTO and Permit-to-Work procedures during all equipment isolation — zero safety incidents across 14 weeks"], tools:"Excel · Maintenance Documentation Systems · Preventive Maintenance Procedures" },
+  { period:"Jan 2024 – Apr 2024", company:"Tata Power", role:"Mechanical Maintenance Trainee", location:"Chembur, Maharashtra, India", courses:"", points:["Collaborated with 3 cross-functional teams to write standardised SOPs adopted across 2 critical systems, and prepared operational KPI reports","Conducted preventive maintenance inspections across critical power plant equipment (boilers, pulverisers, burners, air heaters, economisers) at 500 MW + 250 MW units","Collaborated with maintenance teams to identify root causes of equipment failures and implement corrective actions using data-driven methods","Documented maintenance procedures, inspection reports, and operational metrics supporting continuous improvement and team training","Applied Lockout/Tagout (LOTO), Permit-to-Work and Job Safety Analysis (JSA) for equipment isolation and confined-space entry — zero safety incidents across 14 weeks","Monitored steam pressure, temperature and flow through the plant DCS to flag early signs of failure, and mapped coal handling, flue gas desulphurization (FGD) and fly ash systems"], tools:"Excel · Maintenance Documentation Systems · Preventive Maintenance Procedures" },
   { period:"Dec 2022 – Jan 2023", company:"Matharu Sons", role:"Process Optimization Trainee", location:"Navi Mumbai, India", courses:"", points:["Managed design and fabrication coordination for 3 fuel dispenser truck projects (500–25,000L), ensuring on-time delivery meeting client specs","Improved manufacturing workflow safety measures and process controls — 100% compliance with industry safety standards","Coordinated cross-functional fabrication teams to monitor progress, resolve production issues, and maintain delivery schedules","Performed hydrostatic pressure testing at 2,000 PSI and 5-stage surface finishing (sandblasting → soldering → primer → basecoat → clearcoat)"], tools:"Excel · SolidWorks · Process Mapping · Quality Control Methods" },
   { period:"Jun 2020 – Jul 2020", company:"CIPET: Centre for Skilling & Technical Support", role:"Industrial In-Plant Training", location:"Navi Mumbai, India", courses:"", points:["Built foundational manufacturing and machining knowledge through hands-on training in lathe and milling operations, tooling selection, and production safety","Learned quality control procedures, precision measurement techniques, and standard manufacturing workflows","Demonstrated adaptability and self-driven learning through technical training during the COVID-19 period"], tools:"Conventional Machining · Precision Measurement · Manufacturing Safety" },
 ];
@@ -36,20 +36,23 @@ const EDUCATION = [
 ];
 
 const SKILLS = [
-  { area:"Delivery & Planning", tags:["Work Breakdown Structure","Critical Path Method","PERT Estimation","Gantt Charts","Milestone Tracking","Risk Matrix","Stakeholder Mapping","SOPs","MS Project","Jira (Agile)"] },
+  { area:"Delivery & Planning", tags:["Work Breakdown Structure","Critical Path Method","PERT Estimation","Gantt Charts","Milestone Tracking","Risk Matrix","Stakeholder Mapping","SOPs","MS Project","Oracle Primavera","Jira (Agile)"] },
   { area:"Product & Strategy", tags:["Business Model Canvas","TAM / SAM / SOM","Go-to-Market","Porter's Five Forces","VRIO Framework","Competitive Analysis"] },
-  { area:"Operations & Quality", tags:["Operations Management","Quality Management","Process Optimization","Lean Manufacturing","Lean Six Sigma","DMAIC","Bottleneck Analysis","Kanban","AnyLogic"] },
-  { area:"Data & Analytics", tags:["OLS Regression","Time-Series Forecasting","Python · Pandas · NumPy","Tableau","SQL","Excel Modeling","KPI Dashboards","Data Cleaning & EDA","Exponential Smoothing / ARIMA","Prompt Engineering"] },
+  { area:"Operations & Quality", tags:["Operations Management","Quality Management","Process Optimization","Lean Manufacturing","Six Sigma (Green Belt)","DMAIC","Bottleneck Analysis","Kanban","AnyLogic","LOTO / Permit-to-Work","Job Safety Analysis"] },
+  { area:"Data & Analytics", tags:["OLS Regression","Time-Series Forecasting","Python · Pandas · NumPy","Tableau","SQL","Excel (Solver, Pivot)","Excel Modeling","KPI Dashboards","Data Cleaning & EDA","Exponential Smoothing / ARIMA","Prompt Engineering"] },
   { area:"Tools & Platforms", tags:["MS Project","Jira","Tableau","AnyLogic","SolidWorks","ANSYS APDL","Python","Streamlit","Plotly","Claude / ChatGPT","Canvas LMS","Flutter","LabVIEW","VS Code","SQLite"] },
 ];
 
 const CERTS = [
-  { name:"Lean Six Sigma",                            issuer:"LinkedIn" },
+  { name:"Six Sigma: Green Belt",                      issuer:"LinkedIn Learning" },
   { name:"SOLIDWORKS Associate (CSWA)",                 issuer:"Dassault Systèmes" },
   { name:"Advanced Tableau Desktop",                    issuer:"LinkedIn" },
   { name:"Project Management: International Projects",  issuer:"Professional Certification" },
   { name:"Siemens Mobility — Commercial PM Simulation", issuer:"Forage / Siemens" },
-  { name:"GE Supply Chain Simulation",                  issuer:"Job simulation" },
+  { name:"GE Aerospace Job Simulation",                issuer:"Job simulation" },
+  { name:"SAP Job Simulation",                           issuer:"Job simulation" },
+  { name:"Tata Job Simulation",                          issuer:"Job simulation" },
+  { name:"Agile with Jira Cloud",                        issuer:"LinkedIn Learning" },
 ];
 
 const RESEARCH = [
@@ -204,7 +207,7 @@ export default function Home() {
 
         {/* Hero copy */}
         <div className="hero-body">
-          <p className="hero-label">MS Management of Technology · ASU 2026 · Lean Six Sigma</p>
+          <p className="hero-label">MS Management of Technology · ASU 2026</p>
           <h1 className="hero-name">Pratham<br/>Bhilare.</h1>
           <p className="hero-titles">Project Manager&nbsp;·&nbsp;Product Manager</p>
           <p className="hero-tagline">
@@ -396,7 +399,7 @@ export default function Home() {
           <div className="s-chip">Let&apos;s Talk</div>
           <h2 className="contact-h2">Open to<br/>new roles.</h2>
           <p className="contact-note">
-            Seeking Project Manager and Product Manager roles, with a foundation in operations and analytics.
+            Seeking Project Manager and Product Manager roles, with a foundation in operations and analytics. Also open to project coordination, process, quality and supply chain roles in manufacturing, energy, semiconductors and data centers.
             Ready to own a roadmap, drive delivery, and build something worth shipping.
             Open to relocation from Tempe, AZ.
           </p>
