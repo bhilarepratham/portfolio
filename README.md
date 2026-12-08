@@ -8,7 +8,7 @@ Personal portfolio website built with **Next.js**, **TypeScript**, and **vanilla
 
 ## About
 
-MS Management of Technology graduate at Arizona State University (GPA 3.85). This portfolio covers my experience, projects, skills, research, and certifications — focused on Project Management, Product Management, and Operations.
+MS Management of Technology graduate at Arizona State University (GPA 3.83). This portfolio covers my experience, projects, skills, research, and certifications — focused on Project Management, Product Management, and Operations.
 
 ---
 
@@ -47,9 +47,8 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Contact
 
-**Pratham Ankush Bhilare** · Phoenix, AZ · Open to full-time roles
+**Pratham Ankush Bhilare** · Tempe, AZ · Open to full-time roles
 
 - 📧 pratham.bhilare1010@gmail.com
-- 📞 +1 (480) 742-5812
 - 💼 [linkedin.com/in/prathambhilare](https://www.linkedin.com/in/prathambhilare)
 - 🐙 [github.com/bhilarepratham](https://github.com/bhilarepratham)
