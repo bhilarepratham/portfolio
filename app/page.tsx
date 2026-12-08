@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
    DATA
 ══════════════════════════════════════════════════════════ */
 const PROJECTS = [
-  { n:"01", category:"Product Development · B2B SaaS", title:"Journey Air", org:"Honeywell Aerospace · ASU TMC 593", kpi:"$54.75M", kpiLabel:"projected annual savings", summary:"Led product development for a Honeywell Aerospace-sponsored airline disruption recovery platform targeting U.S. Tier 1 & Tier 2 airlines with a $150M–$300M serviceable market.", deliverables:["Conducted 2 rounds of customer discovery interviews — synthesised into a Customer Journey Map and 6 behavioural personas, which directly reshaped the solution from 'information tool' to 'uncertainty eliminator'","Applied V-Model systems engineering across 4 platform modules: virtual queue, QR locking, bin tracking, and autonomous disruption engine","Built a 5-year financial model (18% discount rate, 3.5% inflation) — positive NPV across all scenarios, non-discounted payback at Year 3","Developed a B2B SaaS BMC with a 4-stream revenue model: implementation fees, usage-based SaaS ($2–$5 per disrupted passenger), performance earnings, and ecosystem commissions","Identified unoccupied whitespace — no existing solution combined full-journey coverage with autonomous execution"], tools:["Product Management","V-Model","Customer Discovery","Financial Modeling","B2B SaaS","BMC","Systems Engineering"] },
+  { n:"01", category:"Product Development · B2B SaaS", title:"Journey Air", org:"Honeywell Aerospace · ASU TMC 593 · Team of 4", kpi:"$54.75M", kpiLabel:"projected annual savings", summary:"Led product development for a Honeywell Aerospace-sponsored airline disruption recovery platform targeting U.S. Tier 1 & Tier 2 airlines with a $150M–$300M serviceable market.", deliverables:["Conducted 2 rounds of customer discovery interviews — synthesised into a Customer Journey Map and 6 behavioural personas, which directly reshaped the solution from 'information tool' to 'uncertainty eliminator'","Applied V-Model systems engineering across 4 platform modules: virtual queue, QR locking, bin tracking, and autonomous disruption engine","Built a 5-year financial model (18% discount rate, 3.5% inflation) — positive NPV across all scenarios, non-discounted payback at Year 3","Developed a B2B SaaS BMC with a 4-stream revenue model: implementation fees, usage-based SaaS ($2–$5 per disrupted passenger), performance earnings, and ecosystem commissions","Identified unoccupied whitespace — no existing solution combined full-journey coverage with autonomous execution"], tools:["Product Management","V-Model","Customer Discovery","Financial Modeling","B2B SaaS","BMC","Systems Engineering"] },
   { n:"02", category:"Project Management · $250K Budget", title:"Customer Portal Implementation", org:"Medical Products LLC", kpi:"210-day", kpiLabel:"critical path delivered on scope", summary:"Led end-to-end planning for a $250,000 customer portal using MS Project across a 12-month timeline with a 9-phase WBS and full risk framework.", deliverables:["Structured a 9-phase WBS with 48 tracked tasks and PERT-estimated durations — managed entirely in Microsoft Project","Quantitative risk assessment using Pf × Cf matrices — 8 risks identified, 2 classified high-risk: Employee Turnover (Rf=0.86) and Learning Curve (Rf=0.72)","Developed time-phased $250K budget across 7 phases — largest allocation ($90K) to backend/frontend and integration","RAM mapping 9 deliverables across 7 roles (PM, BA, UI/UX, Frontend, Backend, Security, Customer Service) with zero overlap","Designed 6-type communication framework using Zoom, Slack, JIRA, Google Meet, and Microsoft Teams"], tools:["MS Project","WBS","Risk Matrix","RAM","PERT","JIRA","Stakeholder Mgmt","Budget Planning"] },
   { n:"03", category:"Startup · Go-to-Market", title:"FlazzMart", org:"ASU TEM 501 Venture Project", kpi:"$100M", kpiLabel:"projected revenue by Year 5", summary:"Full-stack business plan for a 15-minute grocery delivery startup targeting Phoenix metro, projecting $3M seed with 5× ROI and break-even at Year 3.", deliverables:["TAM/SAM/SOM: U.S. online grocery delivery market at $68.6B by 2032; $40M SOM in Phoenix metro within 3 years","Competitive benchmarking vs Instacart (63% share), Amazon Fresh, Walmart Grocery — identified speed and sustainability as key differentiators","Multi-stream revenue model: delivery fees, subscriptions, vendor commissions, in-app ads — $730 annual LTV per customer","5-year financials with gross margins 55%→65%, break-even Year 3 through operational efficiencies","Proposed AI-driven MFC + EV fleet logistics architecture for sub-15-minute delivery"], tools:["TAM/SAM/SOM","GTM Strategy","Revenue Modeling","LTV","Competitive Analysis","Financial Forecasting","BMC"] },
   { n:"04", category:"Strategy · Market Research", title:"ERP Industry Analysis", org:"ASU Strategic Management of Technology", kpi:"$64.83B", kpiLabel:"market analysed", summary:"40-page strategic analysis of the global ERP market evaluating SAP, Oracle, and Workday (~44% combined market share).", deliverables:["VRIO analysis across 10+ resources per company — SAP's HANA and 440K-customer network identified as primary durable advantages","Benchmarked AI/cloud adoption: SAP 15% R&D (€1B+), Oracle autonomous infrastructure, Workday 17% YoY ML-driven growth","Modelled cloud ERP growth from $34.8B (2023) to $123.42B by 2030 at 18% CAGR","Mapped M&A activity (Oracle $10.3B PeopleSoft, Workday's Adaptive Insights) and cloud partnerships (Azure, AWS, Google Cloud)"], tools:["Porter's Five Forces","VRIO","RBV","Core Competence Theory","Market Sizing","Competitive Strategy"] },
@@ -13,44 +13,46 @@ const PROJECTS = [
   { n:"06", category:"Disruptive Innovation", title:"BYD Global Strategy", org:"Team Strategy Project", kpi:"9.5/10", kpiLabel:"innovation score", summary:"Analysed BYD's rise to #1 global EV seller — 526,409 BEV sales vs Tesla's 484,507 in Q4 2023.", deliverables:["Evaluated 20,000+ patent portfolio and 138+ trademarks — mapped global filing strategy across US, EU, China, South Korea","Analysed $2.1B Chinese government subsidies (2022) as structural cost advantage","Innovation scores: Viability 10/10, Leadership 10/10, Feasibility 9/10, Financial Opportunity 9/10","Identified 880% UK sales growth as primary international expansion signal — recommended global urban market entry"], tools:["Disruptive Innovation Framework","IP Strategy","SWOT","BMC","Financial Benchmarking","USPTO Patent Mapping"] },
   { n:"07", category:"Analytics · Econometrics", title:"42-Year Immigration & Economy Study", org:"Data-Driven Decision Making · ASU", kpi:"R²=0.998", kpiLabel:"income prediction model accuracy", summary:"42-year longitudinal OLS regression study (1980–2021) analysing immigration's impact on U.S. GDP growth, unemployment, and personal income.", deliverables:["Merged 4 federal sources (DHS, BEA, FRED, Kaggle) — 42 annual observations, IQR outlier detection, derived variables","Income prediction model: R²=0.998 training, 16% MAPE on 2016–2021 test window — GDP Nominal dominant predictor (p=1.02E-47)","86%/14% train-test split with time-series validation to prevent COVID-era data leakage","Finding: 1M-person net immigration increase shifts GDP growth by only 0.0025 percentage points"], tools:["OLS Regression","Python","Pandas","Excel","Time-Series Analysis","Federal Databases"] },
   { n:"08", category:"UX Research", title:"VR Usability Testing", org:"Water Purification Simulation · ASU TWC 544", kpi:"100%", kpiLabel:"conceptual retention despite friction", summary:"Task-based think-aloud usability testing of educational VR simulation on Meta Quest 2 (6DoF) — 5 critical issues identified, 7 recommendations delivered.", deliverables:["6 structured task scenarios covering all purification stages: sedimentation, chlorination, ozonation, ultrafiltration, UV disinfection","5 critical issues: joystick sensitivity failure, menu navigation glitches, targeting ambiguity, range limitations, onboarding friction","100% conceptual retention across all participants despite significant interface friction","7 recommendations: haptic feedback, targeting assist, text-to-speech, remappable controls, simplified menus, progress indicators, tutorial redesign","Full APA usability report with hardware comparison: Meta Quest 2 vs HTC Vive Pro"], tools:["Think-Aloud Protocol","Meta Quest 2","Qualitative Coding","APA Documentation"] },
-  { n:"09", category:"AI-Assisted Development · Data Product", title:"Financial Intelligence Dashboard", org:"ASU Graduate Project · Built with Claude AI", kpi:"50+", kpiLabel:"public companies across 6 industries", summary:"Streamlit dashboard that aggregates real-time strategic data (market cap, revenue, P/E, executives, stock history) for 50+ public companies, built end to end through AI prompt engineering.", deliverables:["Directed Claude AI to design a modular 5-file architecture (data collector, database manager, visualizer, config, app) with rate limiting and exception handling","Implemented an SQLite database with 4 normalised tables and 20+ data points per company, with corruption detection and recovery","Built interactive Plotly views: market cap bars, industry mix, revenue vs. employees, P/E histograms, comparing up to 15 companies side by side","Combined Yahoo Finance API with BeautifulSoup scraping and fallback logic, collecting data for ~90% of queried tickers"], tools:["Claude AI","Prompt Engineering","Python","Streamlit","Plotly","SQLite","Pandas"] },
+  { n:"09", category:"AI-Assisted Development · Data Product", title:"Strategic Company Analyzer", org:"ASU Graduate Project · Live app · Built with AI coding tools", link:"https://strategic-company-analyzer.streamlit.app", kpi:"50+", kpiLabel:"public companies across 6 industries", summary:"Streamlit dashboard that aggregates real-time strategic data (market cap, revenue, P/E, executives, stock history) for 50+ public companies, built end to end through AI prompt engineering.", deliverables:["Directed Claude AI to design a modular 5-file architecture (data collector, database manager, visualizer, config, app) with rate limiting and exception handling","Implemented an SQLite database with 4 normalised tables and 20+ data points per company, with corruption detection and recovery","Built interactive Plotly views: market cap bars, industry mix, revenue vs. employees, P/E histograms, comparing up to 15 companies side by side","Combined Yahoo Finance API with BeautifulSoup scraping and fallback logic, collecting data for ~90% of queried tickers"], tools:["Claude AI","Prompt Engineering","Python","Streamlit","Plotly","SQLite","Pandas"] },
   { n:"10", category:"Operations · Process Analysis", title:"Volunteer Operations Analysis", org:"Feed My Starving Children · ASU TMC 410", kpi:"17,712", kpiLabel:"meals packed by a 100-volunteer team", summary:"Analysed a 90-minute humanitarian meal-packing operation to find the bottleneck and recommend process improvements.", deliverables:["Measured throughput at 10 bags/min per team and 197 meals/min across the full group","Identified the sealing station as the critical bottleneck through process flow mapping and recommended a second sealer","Calculated a 29% safety stock level using Kanban analysis for a 10 bags/min demand rate with a 3-minute replenishment delay","Proposed colour-coded bins, standardised scoops, and local farm partnerships to cut waste"], tools:["Process Flow Mapping","Kanban","Bottleneck Analysis","Labor Productivity","Operations Management"] },
   { n:"11", category:"Analytics · Forecasting", title:"US Electricity Demand Forecasting", org:"Enterprise Operations Analytics · ASU", kpi:"61%", kpiLabel:"lower MAD than ARIMA", summary:"Time-series forecasting of monthly US electricity consumption (2000-2020), comparing Exponential Smoothing against ARIMA.", deliverables:["Built the pipeline in Python with Pandas, Statsmodels, and Scikit-learn, using Claude AI for code generation","Exponential Smoothing (additive seasonality, period 12) reached MAD 8,057.83 versus ARIMA(3,1,2) at 20,484.32","Evaluated why ARIMA struggled with strong seasonality and selected the better model from the error metrics"], tools:["Python","Statsmodels","Exponential Smoothing","ARIMA","MAD / MSE","Claude AI"] },
   { n:"12", category:"Operations · Work Design", title:"Standard Time Analysis Automation", org:"Enterprise Operations Analytics · ASU", kpi:"1.396 min", kpiLabel:"standard time per sandwich", summary:"Automated work-measurement calculations for a 7-element food assembly process using Python and pandas.", deliverables:["Applied Standard Time = Normal Time x (1 + PFD allowance) with per-task performance ratings","Cut manual calculation from about 3-4 hours to under 30 minutes","Used the result for capacity planning: sandwiches per hour and staffing for a 100-unit/hour target","Documented 4 limitations of LLM-generated code compared with spreadsheet logic"], tools:["Python","Pandas","Work Measurement","Excel","ChatGPT"] },
 ];
 
 const EXPERIENCE = [
+  { period:"Aug 2026 – Present", company:"Integrated Travel (Rail Passenger Advocacy Nonprofit)", role:"Project Manager", location:"Volunteer · Part time", courses:"", points:["Coordinate a 20-hour-per-week workstream, delivering weekly progress reports, Excel models, and a working prototype (Streamlit, FastAPI, Postgres)","Met every deadline across 9 consecutive weeks"], tools:"Excel · Streamlit · FastAPI · Postgres" },
   { period:"May 2025 – May 2026", company:"Arizona State University", role:"Graduate Teaching Assistant", location:"Tempe, AZ", courses:"IEE 530 – Enterprise Modeling · IEE 554 – Risk Management · IEE 556 – Intro to Systems Engineering · IEE 552 – Strategic Technologic Planning · IEE 477 – System Dynamics and Thinking · IEE 571 – Quality Management", points:["Supported coursework operations for 50+ undergraduate and graduate students across Systems Engineering, Enterprise Modeling, and Quality Management courses","Collaborated with faculty to standardise grading rubrics and assessment processes, maintaining academic integrity across multiple courses","Managed Canvas LMS workflows, student communications, and confidential academic records across 6+ technical courses","Strengthened stakeholder communication and workflow coordination in a fast-paced university environment"], tools:"Canvas LMS · Excel · Microsoft Office" },
-  { period:"Jan 2024 – Apr 2024", company:"Tata Power", role:"Mechanical Maintenance Engineer Intern", location:"Chembur, Maharashtra, India", courses:"", points:["Conducted preventive maintenance inspections across critical power plant equipment (boilers, pulverisers, burners, air heaters, economisers) at 500 MW + 250 MW units","Collaborated with maintenance teams to identify root causes of equipment failures and implement corrective actions using data-driven methods","Documented maintenance procedures, inspection reports, and operational metrics supporting continuous improvement and team training","Implemented LOTO and Permit-to-Work procedures during all equipment isolation — zero safety incidents across 14 weeks"], tools:"Excel · Maintenance Documentation Systems · Preventive Maintenance Procedures" },
+  { period:"Jan 2024 – Apr 2024", company:"Tata Power", role:"Mechanical Maintenance Trainee", location:"Chembur, Maharashtra, India", courses:"", points:["Collaborated with 3 cross-functional teams to write standardised SOPs adopted across 2 critical systems, and prepared operational KPI reports","Conducted preventive maintenance inspections across critical power plant equipment (boilers, pulverisers, burners, air heaters, economisers) at 500 MW + 250 MW units","Collaborated with maintenance teams to identify root causes of equipment failures and implement corrective actions using data-driven methods","Documented maintenance procedures, inspection reports, and operational metrics supporting continuous improvement and team training","Implemented LOTO and Permit-to-Work procedures during all equipment isolation — zero safety incidents across 14 weeks"], tools:"Excel · Maintenance Documentation Systems · Preventive Maintenance Procedures" },
   { period:"Dec 2022 – Jan 2023", company:"Matharu Sons", role:"Process Optimization Trainee", location:"Navi Mumbai, India", courses:"", points:["Managed design and fabrication coordination for 3 fuel dispenser truck projects (500–25,000L), ensuring on-time delivery meeting client specs","Improved manufacturing workflow safety measures and process controls — 100% compliance with industry safety standards","Coordinated cross-functional fabrication teams to monitor progress, resolve production issues, and maintain delivery schedules","Performed hydrostatic pressure testing at 2,000 PSI and 5-stage surface finishing (sandblasting → soldering → primer → basecoat → clearcoat)"], tools:"Excel · SolidWorks · Process Mapping · Quality Control Methods" },
   { period:"Jun 2020 – Jul 2020", company:"CIPET: Centre for Skilling & Technical Support", role:"Industrial In-Plant Training", location:"Navi Mumbai, India", courses:"", points:["Built foundational manufacturing and machining knowledge through hands-on training in lathe and milling operations, tooling selection, and production safety","Learned quality control procedures, precision measurement techniques, and standard manufacturing workflows","Demonstrated adaptability and self-driven learning through technical training during the COVID-19 period"], tools:"Conventional Machining · Precision Measurement · Manufacturing Safety" },
 ];
 
 const EDUCATION = [
-  { period:"Aug 2024 – May 2026", institution:"Arizona State University — Ira A. Fulton Schools of Engineering", degree:"Master of Science, Management of Technology", detail:"GPA 3.85 · Operations · Project Management · Product Strategy · Data Analytics" },
-  { period:"2021 – 2024", institution:"Pillai College of Engineering", degree:"Bachelor of Technology, Mechanical Engineering", detail:"Navi Mumbai, India" },
+  { period:"Aug 2024 – May 2026", institution:"Arizona State University — Ira A. Fulton Schools of Engineering", degree:"Master of Science, Management of Technology", detail:"GPA 3.83 · Operations · Project Management · Product Strategy · Data Analytics" },
+  { period:"2021 – 2024", institution:"Pillai College of Engineering", degree:"Bachelor of Technology, Mechanical Engineering", detail:"CGPA 7.78/10 · Mumbai University · Navi Mumbai, India" },
   { period:"2018 – 2021", institution:"Father Agnel Technical Education Complex", degree:"Diploma of Education, Mechanical Engineering", detail:"Navi Mumbai, India" },
   { period:"2018", institution:"Ryan International School", degree:"10th Standard", detail:"Navi Mumbai, India" },
 ];
 
 const SKILLS = [
-  { area:"Delivery & Planning", tags:["Work Breakdown Structure","Critical Path Method","PERT Estimation","Gantt Charts","Milestone Tracking","Risk Matrix","Stakeholder Mapping","MS Project","JIRA"] },
+  { area:"Delivery & Planning", tags:["Work Breakdown Structure","Critical Path Method","PERT Estimation","Gantt Charts","Milestone Tracking","Risk Matrix","Stakeholder Mapping","SOPs","MS Project","Jira (Agile)"] },
   { area:"Product & Strategy", tags:["Business Model Canvas","TAM / SAM / SOM","Go-to-Market","Porter's Five Forces","VRIO Framework","Competitive Analysis"] },
-  { area:"Operations & Quality", tags:["Operations Management","Quality Management","Process Optimization","Lean Manufacturing","Six Sigma (Green Belt)","DMAIC","Bottleneck Analysis","Kanban","AnyLogic"] },
-  { area:"Data & Analytics", tags:["OLS Regression","Time-Series Forecasting","Python · Pandas · NumPy","Tableau","Excel Modeling","KPI Dashboards","Data Cleaning & EDA","Exponential Smoothing / ARIMA","Prompt Engineering"] },
-  { area:"Tools & Platforms", tags:["MS Project","JIRA","Tableau","AnyLogic","SolidWorks","Python","Streamlit","Plotly","Claude / ChatGPT","Canvas LMS","Flutter","LabVIEW","VS Code","SQLite"] },
+  { area:"Operations & Quality", tags:["Operations Management","Quality Management","Process Optimization","Lean Manufacturing","Lean Six Sigma","DMAIC","Bottleneck Analysis","Kanban","AnyLogic"] },
+  { area:"Data & Analytics", tags:["OLS Regression","Time-Series Forecasting","Python · Pandas · NumPy","Tableau","SQL","Excel Modeling","KPI Dashboards","Data Cleaning & EDA","Exponential Smoothing / ARIMA","Prompt Engineering"] },
+  { area:"Tools & Platforms", tags:["MS Project","Jira","Tableau","AnyLogic","SolidWorks","ANSYS APDL","Python","Streamlit","Plotly","Claude / ChatGPT","Canvas LMS","Flutter","LabVIEW","VS Code","SQLite"] },
 ];
 
 const CERTS = [
-  { name:"Six Sigma: Green Belt",                       issuer:"Professional Certification" },
+  { name:"Lean Six Sigma",                            issuer:"LinkedIn" },
   { name:"SOLIDWORKS Associate (CSWA)",                 issuer:"Dassault Systèmes" },
-  { name:"Advanced Tableau Desktop",                    issuer:"Data Visualization Certification" },
+  { name:"Advanced Tableau Desktop",                    issuer:"LinkedIn" },
   { name:"Project Management: International Projects",  issuer:"Professional Certification" },
   { name:"Siemens Mobility — Commercial PM Simulation", issuer:"Forage / Siemens" },
+  { name:"GE Supply Chain Simulation",                  issuer:"Job simulation" },
 ];
 
 const RESEARCH = [
-  { type:"Publication", venue:"Mechanical Engineering · Undergraduate Project", title:"Heat Recovery from Solar Photovoltaic Panels", abstract:"Designed and fabricated a solar PV heat recovery system with forced-air convection dryer — improved panel efficiency from 18.22% to 20.34%, reducing operating temperature by 3.82°C. Dried 110g of fenugreek from 84% to 16.19% moisture in 6 hours. Instrumented with 6 K-type thermocouples, pyranometer, and NI DAQ hardware with LabVIEW. Full project executed including SolidWorks modelling within a ₹7,020 budget.", tags:["Solar Energy","Thermodynamics","SolidWorks","LabVIEW","NI DAQ","Forced Convection"] },
+  { type:"Publication", venue:"IJERT · Vol. 13, Issue 4 · April 2024 · Co-author", title:"Heat Recovery from Solar Photovoltaic (PV) Panel", abstract:"Co-authored research on a solar PV heat recovery system with forced-air convection dryer — improved panel efficiency from 18.22% to 20.34%, reducing operating temperature by 3.82°C. Dried 110g of fenugreek from 84% to 16.19% moisture in 6 hours. Instrumented with 6 K-type thermocouples, pyranometer, and NI DAQ hardware with LabVIEW. Full project executed including SolidWorks modelling within a ₹7,020 budget.", tags:["Solar Energy","Thermodynamics","SolidWorks","LabVIEW","NI DAQ","Forced Convection"] },
   { type:"Comparative Literature Review", venue:"Systems Engineering · ASU", title:"ASEM vs. INCOSE: Bridging the Competency Gap", abstract:"Comparative review of ASEM and INCOSE across 4 peer-reviewed sources analysing competency frameworks, certification pathways, and standardisation. Mapped 4 competency domains across EMBoK and SECF, benchmarked 5 certification levels (AEM, PEM vs. ASEP, CSEP, ESEP), and identified 3 strategic collaboration opportunities to address workforce gaps in socio-technical systems engineering.", tags:["Systems Engineering","INCOSE","ASEM","EMBoK","SECF","Competency Frameworks"] },
 ];
 
@@ -201,9 +203,9 @@ export default function Home() {
 
         {/* Hero copy */}
         <div className="hero-body">
-          <p className="hero-label">MS Management of Technology · ASU | Operations & Project Management</p>
+          <p className="hero-label">MS Management of Technology · ASU 2026 · Lean Six Sigma</p>
           <h1 className="hero-name">Pratham<br/>Bhilare.</h1>
-          <p className="hero-titles">Project Manager&nbsp;·&nbsp;Product Manager&nbsp;·&nbsp;Operations Analyst</p>
+          <p className="hero-titles">Project Manager&nbsp;·&nbsp;Product Manager</p>
           <p className="hero-tagline">
             I build roadmaps that ship,<br/>
             strategies that convert,<br/>
@@ -214,7 +216,7 @@ export default function Home() {
             <a href="/assets/pratham_Bhilare_Resume.pdf" target="_blank" rel="noreferrer" className="btn-outline">Download Resume</a>
             <button className="btn-text" onClick={() => go(secContact)}>Get in touch ›</button>
           </div>
-          <p className="hero-avail"><span className="avail-dot"/>Open to full-time roles · Phoenix, AZ</p>
+          <p className="hero-avail"><span className="avail-dot"/>Open to full-time roles · Tempe, AZ</p>
         </div>
 
         <div className="hero-scroll-cue">
@@ -289,8 +291,8 @@ export default function Home() {
       <section ref={secProj} className="section proj-section">
         <div className={`s-wrap ${projOn?"in":""}`}>
           <div className="s-chip">Selected Work</div>
-          <h2 className="s-h2">{PROJECTS.length} projects.<br/><span className="h2-dim">Real outcomes.</span></h2>
-          <p className="s-sub">Tap any project to expand full scope, deliverables, and tools.</p>
+          <h2 className="s-h2">{PROJECTS.length} projects.<br/><span className="h2-dim">Measured results.</span></h2>
+          <p className="s-sub">Graduate coursework and applied projects at ASU. Figures labelled &ldquo;projected&rdquo; are modelled estimates. Tap a project for scope, deliverables, and tools.</p>
 
           <div className="proj-list">
             {PROJECTS.map((p,i) => (
@@ -301,8 +303,9 @@ export default function Home() {
                   <div className="pt-mid">
                     <span className="pt-title">{p.title}</span>
                     <span className="pt-cat">{p.category}</span>
+                    <span className="pt-metric-m"><strong>{p.kpi}</strong> {p.kpiLabel}</span>
                   </div>
-                  <span className="pt-kpi">{p.kpi}</span>
+                  <span className="pt-kpi"><span className="pt-kpi-num">{p.kpi}</span><span className="pt-kpi-label">{p.kpiLabel}</span></span>
                   <span aria-hidden="true" className={`pt-icon ${openProj===i?"open":""}`}>+</span>
                 </button>
                 {openProj===i && (
@@ -312,6 +315,7 @@ export default function Home() {
                       <span className="pb-kpi-desc">{p.kpiLabel}</span>
                     </div>
                     <p className="pb-org">{p.org}</p>
+                    {p.link && <a className="pb-link" href={p.link} target="_blank" rel="noreferrer">View live app ↗</a>}
                     <p className="pb-summary">{p.summary}</p>
                     <div className="pb-label">Key Deliverables</div>
                     <ul className="pb-bullets">{p.deliverables.map((d,j) => <li key={j}>{d}</li>)}</ul>
@@ -391,14 +395,13 @@ export default function Home() {
           <div className="s-chip">Let&apos;s Talk</div>
           <h2 className="contact-h2">Open to<br/>new roles.</h2>
           <p className="contact-note">
-            Seeking Project Manager, Product Manager, Industrial Engineering, and Business Analysis roles.
+            Seeking Project Manager and Product Manager roles, with a foundation in operations and analytics.
             Ready to own a roadmap, drive delivery, and build something worth shipping.
-            Open to relocation from Phoenix, AZ.
+            Open to relocation from Tempe, AZ.
           </p>
           <div className="contact-grid">
             {[
               { label:"Email",    val:"pratham.bhilare1010@gmail.com", href:"mailto:pratham.bhilare1010@gmail.com", link:true },
-              { label:"Phone",    val:"+1 (480) 742-5812",              href:"tel:+14807425812",                    link:false },
               { label:"LinkedIn", val:"linkedin.com/in/prathambhilare", href:"https://www.linkedin.com/in/prathambhilare", link:true },
               { label:"GitHub",   val:"github.com/bhilarepratham",      href:"https://github.com/bhilarepratham",   link:true },
             ].map((c,i) => (
@@ -416,7 +419,7 @@ export default function Home() {
           </div>
         </div>
         <footer className="footer">
-          <span>© Pratham Ankush Bhilare · Phoenix, AZ</span>
+          <span>© Pratham Ankush Bhilare · Tempe, AZ</span>
           <span>MS Management of Technology · ASU · Open to full-time roles</span>
         </footer>
       </section>
