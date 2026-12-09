@@ -107,7 +107,7 @@ function WordReveal({ text, className = "" }: { text: string; className?: string
         const lit = ratio > threshold;
         return (
           <span key={i} style={{
-            color: lit ? "#f5f5f7" : "#3a3a3c",
+            color: lit ? "var(--rv-on)" : "var(--rv-off)",
             transition: "color 0.4s cubic-bezier(0.4,0,0.2,1)",
             display: "inline-block",
           }}>{w}{i < words.length - 1 ? "\u00A0" : ""}</span>
@@ -231,6 +231,14 @@ export default function Home() {
           <div className="scroll-bar"/><span>Scroll</span>
         </div>
       </section>
+
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {Array.from({length:2}).map((_,k) => (
+            <span key={k}>{["Project Manager","Product Manager","Operations","Process Improvement","Open to Relocation"].map((t,i) => <span key={i}>{t}<b>✦</b></span>)}</span>
+          ))}
+        </div>
+      </div>
 
       <section className="proof" aria-label="Highlights">
         <div className="proof-inner">
