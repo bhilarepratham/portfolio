@@ -129,6 +129,10 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openProj, setOpenProj] = useState<number|null>(null);
   const [openExp,  setOpenExp]  = useState<number|null>(null);
+  const openProject = (i: number) => {
+    setOpenProj(i);
+    setTimeout(() => document.getElementById(`proj-${i}`)?.scrollIntoView({ block:"center" }), 60);
+  };
 
   const secHero     = useRef<HTMLElement>(null);
   const secAbout    = useRef<HTMLElement>(null);
@@ -228,6 +232,25 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="proof" aria-label="Highlights">
+        <div className="proof-inner">
+          <dl className="proof-stats">
+            {[
+              { n:"13",   l:"projects across product, project management and operations" },
+              { n:"3.83", l:"GPA, MS Management of Technology at ASU" },
+              { n:"0",    l:"safety incidents across 14 outage weeks at Tata Power" },
+              { n:"9",    l:"consecutive on-time weekly deliveries at Integrated Travel" },
+            ].map((s,i) => (
+              <div key={i} className="proof-stat">
+                <dt className="proof-n">{s.n}</dt>
+                <dd className="proof-l">{s.l}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="proof-logos"><span>Experience &amp; projects with</span>Tata Power<i aria-hidden="true">·</i>Honeywell Aerospace (ASU sponsored project)<i aria-hidden="true">·</i>Arizona State University<i aria-hidden="true">·</i>Integrated Travel</p>
+        </div>
+      </section>
+
       {/* ════════════════════════════════════════════════════
           ABOUT — word-by-word text reveal (Apple style)
       ════════════════════════════════════════════════════ */}
@@ -298,9 +321,24 @@ export default function Home() {
           <h2 className="s-h2">{PROJECTS.length} projects.<br/><span className="h2-dim">Measured results.</span></h2>
           <p className="s-sub">Graduate coursework and applied projects at ASU. Figures labelled &ldquo;projected&rdquo; are modelled estimates. Tap a project for scope, deliverables, and tools.</p>
 
+          <h3 className="sub-head feat-head">Featured case studies</h3>
+          <div className="feat-grid">
+            {[0,1,2].map(i => { const p = PROJECTS[i]; return (
+              <button key={i} className="feat-card" onClick={() => openProject(i)} aria-label={`Open ${p.title} details`}>
+                <span className="feat-cat">{p.category}</span>
+                <span className="feat-kpi">{p.kpi}</span>
+                <span className="feat-kpi-l">{p.kpiLabel}</span>
+                <span className="feat-title">{p.title}</span>
+                <span className="feat-sum">{p.summary}</span>
+                <span className="feat-more">View details <span aria-hidden="true">→</span></span>
+              </button>
+            ); })}
+          </div>
+
+          <h3 className="sub-head feat-head">All projects</h3>
           <div className="proj-list">
             {PROJECTS.map((p,i) => (
-              <div key={i} className={`proj-row ${projOn?"prow-in":""} ${openProj===i?"prow-open":""}`}
+              <div key={i} id={`proj-${i}`} className={`proj-row ${projOn?"prow-in":""} ${openProj===i?"prow-open":""}`}
                 style={{ transitionDelay:`${i*0.055}s` }}>
                 <button className="proj-trigger" aria-expanded={openProj===i} onClick={() => setOpenProj(openProj===i?null:i)}>
                   <span className="pt-n">{p.n}</span>
