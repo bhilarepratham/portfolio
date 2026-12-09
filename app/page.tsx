@@ -56,7 +56,7 @@ const CERTS = [
 ];
 
 const RESEARCH = [
-  { type:"Publication", venue:"IJERT · Vol. 13, Issue 4 · April 2024 · Co-author", title:"Heat Recovery from Solar Photovoltaic (PV) Panel", abstract:"Co-authored research on a solar PV heat recovery system with forced-air convection dryer — improved panel efficiency from 18.22% to 20.34%, reducing operating temperature by 3.82°C. Dried 110g of fenugreek from 84% to 16.19% moisture in 6 hours. Instrumented with 6 K-type thermocouples, pyranometer, and NI DAQ hardware with LabVIEW. Full project executed including SolidWorks modelling within a ₹7,020 budget.", tags:["Solar Energy","Thermodynamics","SolidWorks","LabVIEW","NI DAQ","Forced Convection"] },
+  { type:"Publication", venue:"IJERT · Vol. 13, Issue 4 · April 2024 · Co-author", link:"https://www.ijert.org/heat-recovery-from-solar-photovoltaic-pv-panel", title:"Heat Recovery from Solar Photovoltaic (PV) Panel", abstract:"Co-authored research on a solar PV heat recovery system with forced-air convection dryer — improved panel efficiency from 18.22% to 20.34%, reducing operating temperature by 3.82°C. Dried 110g of fenugreek from 84% to 16.19% moisture in 6 hours. Instrumented with 6 K-type thermocouples, pyranometer, and NI DAQ hardware with LabVIEW. Full project executed including SolidWorks modelling within a ₹7,020 budget.", tags:["Solar Energy","Thermodynamics","SolidWorks","LabVIEW","NI DAQ","Forced Convection"] },
   { type:"Comparative Literature Review", venue:"Systems Engineering · ASU", title:"ASEM vs. INCOSE: Bridging the Competency Gap", abstract:"Comparative review of ASEM and INCOSE across 4 peer-reviewed sources analysing competency frameworks, certification pathways, and standardisation. Mapped 4 competency domains across EMBoK and SECF, benchmarked 5 certification levels (AEM, PEM vs. ASEP, CSEP, ESEP), and identified 3 strategic collaboration opportunities to address workforce gaps in socio-technical systems engineering.", tags:["Systems Engineering","INCOSE","ASEM","EMBoK","SECF","Competency Frameworks"] },
 ];
 
@@ -244,10 +244,10 @@ export default function Home() {
         <div className="proof-inner">
           <dl className="proof-stats">
             {[
-              { n:"13",   l:"projects across product, project management and operations" },
-              { n:"3.83", l:"GPA, MS Management of Technology at ASU" },
-              { n:"0",    l:"safety incidents across 14 outage weeks at Tata Power" },
-              { n:"9",    l:"consecutive on-time weekly deliveries at Integrated Travel" },
+              { n:"3.83",   l:"GPA, MS Management of Technology at ASU" },
+              { n:"6",      l:"customer personas built from 2 rounds of interviews for Journey Air" },
+              { n:"$250K",  l:"customer portal planned: 48 tasks, 210-day critical path" },
+              { n:"20.34%", l:"solar panel efficiency, up from 18.22%, published in IJERT" },
             ].map((s,i) => (
               <div key={i} className="proof-stat">
                 <dt className="proof-n">{s.n}</dt>
@@ -429,6 +429,7 @@ export default function Home() {
                 <div className="rc-type">{r.type}</div>
                 <div className="rc-venue">{r.venue}</div>
                 <h3 className="rc-title">{r.title}</h3>
+                {r.link && <a className="pb-link" href={r.link} target="_blank" rel="noreferrer">Read the paper ↗</a>}
                 <p className="rc-abstract">{r.abstract}</p>
                 <div className="rc-tags">{r.tags.map((t,j) => <span key={j} className="rc-tag">{t}</span>)}</div>
               </div>
